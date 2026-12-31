@@ -15,7 +15,7 @@ using Test
     @test size(wavevectors(Wavevector(1.0, 2.0))) == ()
     @test size(wavevectors(AngleSweep(; k = [1.0, 2.0, 3.0], theta = [0.0, π / 2]))) == (3, 2)
     ks = wavevectors(AngleSweep(; k = [1.0, 2.0], theta = π / 2))
-    @test size(ks) == (2,) && ks[2].k_perp ≈ 2 && abs(ks[2].k_para) < 1.0e-15
+    @test size(ks) == (2,) && ks[2] == Wavevector(2.0, 0.0)
     @test wavevectors(CartesianSweep(; k_perp = 1.0, k_para = [2.0, 3.0])) == [Wavevector(1.0, 2.0), Wavevector(1.0, 3.0)]
     @test_throws ArgumentError wavevectors(AngleSweep(; k = (1.0, 2.0), theta = 0.0))
 end

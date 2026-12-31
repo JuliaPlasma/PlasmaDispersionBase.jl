@@ -10,7 +10,11 @@ struct Wavevector{T}
     k_para::T
 end
 Wavevector(k_perp, k_para) = Wavevector(promote(k_perp, k_para)...)
-Wavevector(; k, theta) = Wavevector(k .* sincos(theta)...)
+function Wavevector(; k, theta)
+    # A component below θ's own rounding is zero: cos(π/2) = 6e-17 is not a k_para
+    snap(x) = abs(x) ≤ eps(float(theta)) ? zero(x) : x
+    return Wavevector(k .* snap.(sincos(theta))...)
+end
 
 Base.eltype(::Type{Wavevector{T}}) where {T} = T
 Base.convert(::Type{Wavevector{T}}, k::Wavevector) where {T} = Wavevector{T}(k.k_perp, k.k_para)
